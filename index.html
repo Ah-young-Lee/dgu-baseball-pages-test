@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>동국대학교 야구부 | EST. 1946 (연습용 데모)</title>
+
+  <!--
+    ★ [수정 포인트 1] 나중에 카톡/인스타 링크 미리보기를 넣고 싶을 때 아래 주석을 해제하세요.
+    <meta property="og:title" content="동국대학교 야구부 공식 팬 허브" />
+    <meta property="og:description" content="EST. 1946 동국대 야구부 프런트 운영팀 공식 디지털 허브" />
+    <meta property="og:image" content="assets/bi-emblem.png" />
+  -->
+
+  <style>
+    /* =====================================================================
+       ★ [수정 포인트 2] 동국대학교 야구부 BI 공식 컬러 변수 (:root)
+        /* 폰트 변수 (쌍따옴표 안의 이름은 복사한 font-family 이름과 정확히 일치시키기)
+        -- font-body: "Pretendard", sans-serif;
+        -- font-display: "Pretendard", var(--font-body);
+       - 레드(로고/포인트): #e60012
+       - 레드(흰 배경 글씨): #c20000
+       - 블랙(Pantone Black C): #000000
+       - 쿨그레이(Pantone Cool Gray 3 C 근사치): #c8c9c7
+    ===================================================================== */
+     @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+        font-weight: 200;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+        font-weight: 300;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+        font-weight: 600;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+        font-weight: 800;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+        font-weight: 900;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'PretendardVariable';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
+        font-weight: 45 930;
+        font-display: swap;
+    }
+
+    /* 가변: font-family: 'PretendardVariable'; font-variation-settings: "wght" 400; */
+    :root {
+      --color-red-logo: #e60012;
+      --color-red-text: #c20000;
+      --color-red-vivid: #fe0000; /* BI 가이드 Pantone 2347C 참고값 */
+      --color-red-soft: #fff1f1;
+      --color-red-border: #f3c4c4;
+
+      --color-black: #000000;
+      --color-charcoal: #121212;
+      --color-dark-surface: #1b1b1b;
+
+      --color-cool-gray: #c8c9c7; /* Pantone Cool Gray 3 C 시각적 근사치 */
+      --color-bg: #f4f4f4;
+      --color-surface: #ffffff;
+      --color-text: #111111;
+      --color-text-muted: #525252;
+      --color-border: #d9dad8;
+
+      /* 경기 결과 배지 (승리=브랜드 레드 강조 / 패배·무승부=쿨그레이 계열 정돈) */
+      --color-win: #ffffff;
+      --color-win-bg: #c20000;
+      --color-loss: #4a4a4a;
+      --color-loss-bg: #e8e9e8;
+      --color-draw: #1f1f1f;
+      --color-draw-bg: #ffffff;
+
+      /* 레이아웃 및 스포티한 모서리 규격 */
+      --container-max: 1140px;
+      --header-height: 68px;
+      --radius-xs: 4px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--header-height) + 12px);
+    }
+
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-white {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 26px;
+      padding-left: 14px;
+      border-left: 4px solid var(--color-red-logo);
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-red-text);
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--color-black);
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* 공식 BI 이미지 자동 전환용 (파일이 없으면 대체 배지 자동 표시) */
+    .bi-img {
+      display: none;
+      object-fit: contain;
+    }
+
+    /* 공통 버튼 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-xs);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      transition: background-color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-red {
+      background-color: var(--color-red-logo);
+      color: #ffffff;
+      border: 1.5px solid var(--color-red-logo);
+    }
+
+    .btn-red:hover {
+      background-color: var(--color-red-text);
+      border-color: var(--color-red-text);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-outline-light:hover {
+      background-color: #ffffff;
+      color: var(--color-black);
+      border-color: #ffffff;
+    }
+
+    /* =====================================================================
+       ① 상단 내비게이션 (블랙 베이스 + 레드 언더라인 + 이니셜 심볼 슬롯)
+    ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-height);
+      background-color: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--color-red-logo);
+      color: #ffffff;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-symbol-slot {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-xs);
+      background-color: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-symbol-slot .bi-img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand-symbol-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-black);
+      color: var(--color-red-logo);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff, 1px 1px 0 #ffffff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--color-cool-gray);
+      text-transform: uppercase;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-xs);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background-color: var(--color-charcoal);
+      border-bottom: 2px solid var(--color-red-logo);
+      padding: 12px 16px 20px;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-menu.is-open {
+      display: flex;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 11px 12px;
+      border-radius: var(--radius-xs);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .nav-link:hover {
+      background-color: rgba(230, 0, 18, 0.16);
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      margin-top: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-xs);
+      background-color: var(--color-red-logo);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--color-red-text);
+    }
+
+    /* =====================================================================
+       ② 히어로 배너 (매트 블랙 + 레드 애슬레틱 사선 + 공식 엠블럼 슬롯)
+    ===================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 28%, rgba(230, 0, 18, 0.26), transparent 44%),
+        repeating-linear-gradient(
+          -55deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 26px
+        ),
+        linear-gradient(155deg, #000000 0%, #141414 68%, #1e1e1e 100%);
+      color: #ffffff;
+      padding: 48px 0 56px;
+    }
+
+    .hero-seam-svg {
+      position: absolute;
+      left: -80px;
+      bottom: -90px;
+      width: 300px;
+      height: 300px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .hero-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-xs);
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--color-red-logo);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      line-height: 1.18;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title .accent {
+      color: var(--color-red-logo);
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 공식 엠블럼이 어두운 배경에서도 원본 검은 외곽선을 유지하도록 흰 원형 베이스 제공 */
+    .hero-emblem-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-emblem-plate {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background-color: transparent;
+      border: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .hero-emblem-plate .bi-img {
+      width: 120%;
+      height: 120%;
+    }
+
+    .emblem-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid var(--color-black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 0% 50%, transparent 56%, var(--color-cool-gray) 56%, var(--color-cool-gray) 58%, transparent 58%),
+        radial-gradient(circle at 100% 50%, transparent 56%, var(--color-cool-gray) 56%, var(--color-cool-gray) 58%, transparent 58%),
+        #ffffff;
+    }
+
+    .emblem-fb-est {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--color-black);
+      margin-bottom: 4px;
+    }
+
+    .emblem-fb-word {
+      background-color: var(--color-black);
+      color: var(--color-red-logo);
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 2px;
+      width: 108%;
+      line-height: 1.05;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .emblem-fb-sub {
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--color-black);
+      margin-top: 6px;
+    }
+
+    /* 히어로 하단 아이덴티티 스트립 */
+    .heritage-strip {
+      background-color: var(--color-red-logo);
+      color: #ffffff;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 3px solid var(--color-black);
+    }
+
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .heritage-item {
+      padding: 12px 10px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .heritage-item:nth-child(2n) {
+      border-right: none;
+    }
+
+    .heritage-main {
+      font-size: 0.86rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .heritage-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* =====================================================================
+       ③ 팀 소개 · 역대 우승 요약 (수평형 로고타입 슬롯 배치)
+    ===================================================================== */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .team-intro-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-top: 4px solid var(--color-black);
+      border-radius: var(--radius-sm);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wordmark-slot {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .wordmark-slot .bi-img {
+      max-height: 46px;
+      max-width: 240px;
+      width: auto;
+    }
+
+    .wordmark-fallback {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--color-red-logo);
+      line-height: 1;
+    }
+
+    .team-intro-card h3 {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--color-black);
+    }
+
+    .team-intro-card p {
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background-color: var(--color-black);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 20px 14px;
+      text-align: center;
+      border-bottom: 4px solid var(--color-red-logo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card.is-light {
+      background-color: var(--color-surface);
+      color: var(--color-black);
+      border: 1px solid var(--color-border);
+      border-bottom: 4px solid var(--color-black);
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--color-red-logo);
+      line-height: 1.15;
+    }
+
+    .stat-card.is-light .stat-value {
+      color: var(--color-red-text);
+    }
+
+    .stat-label {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-cool-gray);
+    }
+
+    .stat-card.is-light .stat-label {
+      color: var(--color-text-muted);
+    }
+
+    .history-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* =====================================================================
+       ④ 선수단 필터 & 카드 (구단 트레이딩 카드 스타일)
+    ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-xs);
+      border: 1.5px solid var(--color-border);
+      background-color: var(--color-surface);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--color-text-muted);
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--color-black);
+      color: var(--color-black);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--color-black);
+      border-color: var(--color-black);
+      border-bottom: 3px solid var(--color-red-logo);
+      color: #ffffff;
+    }
+
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .player-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .player-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-red-logo);
+    }
+
+    .player-visual {
+      position: relative;
+      height: 132px;
+      background: linear-gradient(155deg, #000000 0%, #1d1d1d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 3px solid var(--color-red-logo);
+    }
+
+    .player-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        125deg,
+        transparent 60%,
+        rgba(230, 0, 18, 0.42) 60%,
+        rgba(230, 0, 18, 0.42) 68%,
+        transparent 68%
+      );
+    }
+
+    .player-number-bg {
+      position: absolute;
+      right: 8px;
+      top: 4px;
+      font-size: 2.8rem;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      color: rgba(200, 201, 199, 0.16);
+    }
+
+    .player-avatar {
+      position: relative;
+      z-index: 1;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 3px solid var(--color-red-logo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--color-black);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .player-info {
+      padding: 13px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .player-pos-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background-color: var(--color-red-soft);
+      border: 1px solid var(--color-red-border);
+      color: var(--color-red-text);
+    }
+
+    .player-name {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--color-black);
+    }
+
+    .player-name .jersey {
+      color: var(--color-red-text);
+      margin-right: 4px;
+      font-size: 0.88rem;
+      font-style: italic;
+    }
+
+    .player-meta {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    .player-cta {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--color-black);
+    }
+
+    .player-card:hover .player-cta {
+      color: var(--color-red-text);
+    }
+
+    /* =====================================================================
+       ⑤ 최근 경기 결과 3개 (중계 스코어보드 스타일)
+    ===================================================================== */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .game-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .game-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px;
+      background-color: var(--color-black);
+      color: #ffffff;
+    }
+
+    .game-tournament {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--color-cool-gray);
+    }
+
+    .result-badge {
+      padding: 2px 10px;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .result-win {
+      background-color: var(--color-win-bg);
+      color: var(--color-win);
+    }
+
+    .result-loss {
+      background-color: var(--color-loss-bg);
+      color: var(--color-loss);
+    }
+
+    .result-draw {
+      background-color: var(--color-draw-bg);
+      color: var(--color-draw);
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 20px 14px;
+      background-color: var(--color-surface);
+    }
+
+    .team-side {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--color-text-muted);
+    }
+
+    .team-side.is-dgu {
+      color: var(--color-black);
+      font-weight: 900;
+    }
+
+    .score-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--color-black);
+      line-height: 1;
+    }
+
+    .score-num .divider {
+      color: var(--color-red-logo);
+      margin: 0 5px;
+    }
+
+    .game-footer {
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+      background-color: var(--color-bg);
+    }
+
+    /* =====================================================================
+       ⑥ 보도자료 링크 카드 3개
+    ===================================================================== */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .news-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-bottom: 3px solid var(--color-black);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-bottom-color 0.18s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-bottom-color: var(--color-red-logo);
+    }
+
+    .news-thumb {
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .news-thumb-1 {
+      background: linear-gradient(135deg, #000000 0%, #2a2a2a 100%);
+      border-bottom: 3px solid var(--color-red-logo);
+    }
+
+    .news-thumb-2 {
+      background: linear-gradient(135deg, #7a0009 0%, #c20000 100%);
+      border-bottom: 3px solid var(--color-black);
+    }
+
+    .news-thumb-3 {
+      background: linear-gradient(135deg, #1b1b1b 0%, #444645 100%);
+      border-bottom: 3px solid var(--color-red-logo);
+    }
+
+    .news-thumb svg {
+      width: 54px;
+      height: 54px;
+      opacity: 0.95;
+    }
+
+    .news-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .news-category {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: var(--color-red-text);
+      background-color: var(--color-red-soft);
+      border: 1px solid var(--color-red-border);
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .news-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--color-black);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .news-summary {
+      font-size: 0.86rem;
+      color: var(--color-text-muted);
+      margin-bottom: 14px;
+    }
+
+    .news-meta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+      padding-top: 10px;
+    }
+
+    .news-read-more {
+      font-weight: 900;
+      color: var(--color-red-text);
+    }
+
+    /* =====================================================================
+       모달창 & 토스트 알림
+    ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--color-surface);
+      border-radius: var(--radius-sm);
+      border-top: 4px solid var(--color-red-logo);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      animation: modalUp 0.18s ease-out;
+    }
+
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-xs);
+      background-color: #ffffff;
+      color: var(--color-black);
+      font-size: 1.3rem;
+      line-height: 1;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+    }
+
+    .modal-hero {
+      padding: 26px 22px 22px;
+      background: linear-gradient(145deg, #000000, #232323);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px solid var(--color-red-logo);
+    }
+
+    .modal-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: var(--color-black);
+      border: 3px solid var(--color-red-logo);
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-player-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .modal-player-sub {
+      font-size: 0.84rem;
+      color: var(--color-cool-gray);
+      margin-top: 2px;
+    }
+
+    .modal-body {
+      padding: 20px 22px 24px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .detail-item {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xs);
+      padding: 10px 12px;
+    }
+
+    .detail-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+
+    .detail-value {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--color-black);
+      margin-top: 2px;
+    }
+
+    .quote-box {
+      background-color: var(--color-red-soft);
+      border-left: 4px solid var(--color-red-logo);
+      border-radius: var(--radius-xs);
+      padding: 14px 16px;
+    }
+
+    .quote-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--color-red-text);
+      margin-bottom: 6px;
+    }
+
+    .quote-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--color-black);
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .newsletter-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-xs);
+      border: 1.5px solid var(--color-border);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .newsletter-input:focus {
+      border-color: var(--color-red-logo);
+    }
+
+    .newsletter-feedback {
+      font-size: 0.84rem;
+      font-weight: 800;
+      min-height: 1.2em;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 400;
+      max-width: calc(100% - 32px);
+      background-color: var(--color-black);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-xs);
+      border-left: 4px solid var(--color-red-logo);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      text-align: center;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       반응형 레이아웃 (태블릿 / PC)
+    ===================================================================== */
+    @media (min-width: 640px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .hero-title {
+        font-size: 2.65rem;
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .heritage-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .heritage-item {
+        border-bottom: none;
+      }
+
+      .heritage-item:nth-child(2n) {
+        border-right: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .heritage-item:last-child {
+        border-right: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .section-title {
+        font-size: 1.85rem;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-menu {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: none;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .nav-link {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+
+      .nav-cta {
+        margin-top: 0;
+        margin-left: 8px;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        padding: 72px 0 78px;
+      }
+
+      .hero-layout {
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 40px;
+      }
+
+      .hero-emblem-plate {
+        width: 256px;
+        height: 256px;
+      }
+
+      .emblem-fb-word {
+        font-size: 1.65rem;
+      }
+
+      .team-grid {
+        grid-template-columns: 1.08fr 1fr;
+        align-items: stretch;
+        gap: 20px;
+      }
+
+    }
+
+    @media (min-width: 960px) {
+      .player-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .player-visual {
+        height: 156px;
+      }
+
+      .game-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+    /* =====================================================================
+       프런트 소개 섹션 (#front)
+    ===================================================================== */
+    .front-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .front-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-top: 4px solid var(--color-black);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .front-card.is-accent {
+      border-top-color: var(--color-red-logo);
+    }
+
+    .front-card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background-color: var(--color-black);
+      color: #ffffff;
+    }
+
+    .front-card.is-accent .front-card-tag {
+      background-color: var(--color-red-logo);
+    }
+
+    .front-card h3 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--color-black);
+    }
+
+    .front-card p {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+    }
+
+    .front-contact {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-left: 5px solid var(--color-red-logo);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .front-contact-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--color-black);
+      margin-bottom: 4px;
+    }
+
+    .front-contact-desc {
+      font-size: 0.86rem;
+      color: var(--color-text-muted);
+    }
+
+    @media (min-width: 768px) {
+      .front-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .front-contact {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       ① 상단 내비게이션
+       ★ [수정 포인트 3 - BI 파일 연결 ①]
+         index.html과 같은 폴더 안에 assets 폴더를 만들고
+         'bi-symbol-d.png'(이니셜 심볼 투명 PNG)를 넣으면 자동 표시됩니다.
+  ==================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="동국대학교 야구부 홈으로 이동">
+        <span class="brand-symbol-slot">
+          <img
+            src="assets/bi-symbol-d.png"
+            alt="동국대학교 야구부 이니셜 심볼"
+            class="bi-img"
+            onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+          />
+          <span class="brand-symbol-fallback" aria-hidden="true">D</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">동국대학교 야구부</span>
+          <span class="brand-sub">EST. 1946 · DEMO HUB</span>
+        </span>
+      </a>
+
+      <button type="button" id="menu-toggle" class="menu-toggle"
+              aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="주요 메뉴">
+        <a href="#team" class="nav-link">팀 소개</a>
+        <a href="#players" class="nav-link">선수단</a>
+        <a href="#games" class="nav-link">경기 결과</a>
+        <a href="#news" class="nav-link">보도자료</a>
+        <a href="#front" class="nav-link">프런트</a>
+        <button type="button" id="open-newsletter-nav" class="nav-cta">뉴스레터 구독</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================
+         ② 히어로 배너
+         ★ [수정 포인트 4 - BI 파일 연결 ②]
+           assets/bi-emblem.png (공식 엠블럼 투명/흰배경 PNG) 자동 연동 슬롯
+    ================================================================== -->
+    <section class="hero">
+      <svg class="hero-seam-svg" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <circle cx="120" cy="120" r="98" stroke="#c8c9c7" stroke-width="6" />
+        <path d="M58 46 C96 86, 96 154, 58 194" stroke="#e60012" stroke-width="6" stroke-dasharray="10 10" />
+        <path d="M182 46 C144 86, 144 154, 182 194" stroke="#e60012" stroke-width="6" stroke-dasharray="10 10" />
+      </svg>
+
+      <div class="container hero-layout">
+        <div>
+          <div class="hero-badge">EST. 1946 · DONGGUK BASEBALL FRONT DEMO</div>
+          <h1 class="hero-title">
+            전통의 이름 위에서<br />
+            <span class="accent">동국 야구의 다음 이닝</span>
+          </h1>
+          <p class="hero-subtitle">
+            선수단 소개부터 경기 결과, 취재 보도자료, 비하인드 스토리, 뉴스레터까지.
+            동국대학교 야구부의 모든 소식을 한곳에 담은 디지털 팬 허브 초안입니다.
+          </p>
+          <div class="hero-actions">
+            <button type="button" id="open-newsletter-hero" class="btn btn-red">
+              뉴스레터 구독하기
+            </button>
+            <a href="#players" class="btn btn-outline-light">
+              선수단 보기
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-emblem-wrap">
+          <div class="hero-emblem-plate">
+            <img
+              src="assets/bi-emblem.png"
+              alt="동국대학교 야구부 공식 엠블럼 (EST. 1946)"
+              class="bi-img"
+              onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+            />
+            <!-- 파일 넣기 전 표시되는 대체 엠블럼 배지 -->
+            <div class="emblem-fallback" aria-label="엠블럼 파일 연결 전 임시 표시">
+              <span class="emblem-fb-est">EST. 1946</span>
+              <span class="emblem-fb-word">DONGGUK</span>
+              <span class="emblem-fb-sub">BASEBALL TEAM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 구단 아이덴티티 스트립 -->
+    <div class="heritage-strip" aria-label="핵심 정보 요약">
+      <div class="container heritage-grid">
+        <div class="heritage-item">
+          <div class="heritage-main">EST. 1946</div>
+          <div class="heritage-sub">오랜 전통의 대학야구</div>
+        </div>
+        <div class="heritage-item">
+          <div class="heritage-main">PLAYERS HUB</div>
+          <div class="heritage-sub">선수단 프로필 & 각오</div>
+        </div>
+        <div class="heritage-item">
+          <div class="heritage-main">PRESS ARCHIVE</div>
+          <div class="heritage-sub">경기 결과 & 보도자료</div>
+        </div>
+        <div class="heritage-item">
+          <div class="heritage-main">NEWS LETTER</div>
+          <div class="heritage-sub">뉴스레터</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         ③ 팀 소개 · 역대 우승 요약
+         ★ [수정 포인트 5 - BI 파일 연결 ③]
+           assets/bi-wordmark-flat.png (로고타입 수평형 PNG) 자동 연동 슬롯
+    ================================================================== -->
+    <section id="team" class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">About Team</span>
+          <h2 class="section-title">팀 소개 & 역대 기록</h2>
+          <p class="section-desc">정식 오픈 전 우승 횟수·동문 수 등은 공식 기록과 대조해 교체하세요.</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-intro-card">
+            <div class="wordmark-slot">
+              <img
+                src="assets/bi-wordmark-flat.png"
+                alt="DONGGUK 로고타입 수평형"
+                class="bi-img"
+                onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+              />
+              <span class="wordmark-fallback" aria-hidden="true">DONGGUK</span>
+            </div>
+            <h3>붉은 투지로 이어가는 1946년의 전통 (예시 문구)</h3>
+            <p>
+              동국대학교 야구부는 1946년 창단 이후 수많은 명경기와 걸출한 야구인을 배출해 온
+              전통의 강호입니다. 프런트 운영팀은 선수단·팬·동문·파트너 브랜드가 한곳에서
+              소통할 수 있는 공식 디지털 거점을 만들어 나가고 있습니다.
+            </p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-value">1946</div>
+              <div class="stat-label">EST. 창단 연도</div>
+            </div>
+            <div class="stat-card is-light">
+              <div class="stat-value">00회</div>
+              <div class="stat-label">전국대회 우승 (예시)</div>
+            </div>
+            <div class="stat-card is-light">
+              <div class="stat-value">000명+</div>
+              <div class="stat-label">프로 진출 동문 (예시)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">2027</div>
+              <div class="stat-label">프런트 3기 출범</div>
+            </div>
+          </div>
+        </div>
+        <p class="history-note">※ 창단 연도(1946)는 공식 엠블럼 표기를 반영했으며, 나머지 숫자는 레이아웃 확인용 임시 예시입니다.</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ④ 선수단 카드 6명 (포지션 필터 + 클릭 시 각오 모달창)
+    ================================================================== -->
+    <section id="players" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Roster (Demo)</span>
+          <h2 class="section-title">선수단 소개</h2>
+          <p class="section-desc">포지션 버튼으로 필터링하고 카드를 눌러 시즌 각오를 확인하세요. (전원 가상 데이터)</p>
+        </div>
+
+        <div id="position-filters" class="filter-bar" role="tablist" aria-label="포지션 필터">
+          <button type="button" class="filter-btn is-active" data-position="전체">전체</button>
+          <button type="button" class="filter-btn" data-position="투수">투수</button>
+          <button type="button" class="filter-btn" data-position="포수">포수</button>
+          <button type="button" class="filter-btn" data-position="내야">내야</button>
+          <button type="button" class="filter-btn" data-position="외야">외야</button>
+        </div>
+
+        <div id="player-grid" class="player-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ⑤ 최근 경기 결과 3개
+    ================================================================== -->
+    <section id="games" class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Game Results</span>
+          <h2 class="section-title">최근 경기 결과</h2>
+          <p class="section-desc">경기 종료 후 48시간 이내 요약 업로드를 기준으로 구성한 스코어보드입니다. (예시 기록)</p>
+        </div>
+
+        <div id="game-list" class="game-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ⑥ 보도자료 링크 카드 3개
+    ================================================================== -->
+    <section id="news" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Press & Stories</span>
+          <h2 class="section-title">최신 보도자료</h2>
+          <p class="section-desc">취재팀 블로그 보도자료 및 협찬·협업 소식을 아카이빙하는 공간입니다.</p>
+        </div>
+
+        <div id="news-grid" class="news-grid"></div>
+      </div>
+    </section>
+    <!-- =================================================================
+         ⑧ 프런트 소개 & 제휴 문의 (★ 실제 팀명·이메일로 수정하세요)
+    ================================================================== -->
+    <section id="front" class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Dongguk Baseball Front</span>
+          <h2 class="section-title">프런트 소개 & 제휴 문의</h2>
+          <p class="section-desc">동국대학교 야구부의 가치와 현장을 알리는 학생 서포트 조직입니다. (팀 구성은 실제 편성에 맞게 수정)</p>
+        </div>
+
+        <div class="front-grid">
+          <article class="front-card is-accent">
+            <span class="front-card-tag">OPERATIONS</span>
+            <h3>운영팀</h3>
+            <p>야구부 지원 협찬·제휴, 팀 홈페이지·뉴스레터 운영을 담당합니다.</p>
+          </article>
+
+          <article class="front-card">
+            <span class="front-card-tag">PRESS</span>
+            <h3>취재팀</h3>
+            <p>경기 리포트, 선수단 인터뷰, 보도자료 작성을 통해 팀의 이야기와 기록을 전합니다.</p>
+          </article>
+
+          <article class="front-card">
+            <span class="front-card-tag">MEDIA (예시)</span>
+            <h3>콘텐츠팀 (예시 명칭)</h3>
+            <p>인스타그램·유튜브 등 SNS 콘텐츠와 선수단 사진·영상 제작을 담당합니다. 실제 팀명으로 교체하세요.</p>
+          </article>
+        </div>
+
+        <div class="front-contact">
+          <div>
+            <div class="front-contact-title">협찬 · 제휴 · 협업 문의</div>
+            <p class="front-contact-desc">음료·영양·용품 협찬 및 브랜드 협업 제안은 프런트 공용 메일로 연락해 주세요.</p>
+          </div>
+          <a href="#" class="btn btn-red"
+             onclick="event.preventDefault(); showToast('정식 배포 시 mailto:공용이메일 주소로 교체하세요!');">
+            제휴 문의하기
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="demo-warning">
+        연습용 데모 페이지 — 선수·경기·기록 데이터는 가상 예시입니다.
+      </div>
+      <p><strong>동국대학교 야구부 프런트 (운영팀 BI 적용 프로토타입)</strong></p>
+      <p>정식 배포 시 공용 이메일(협찬·제휴 문의) 및 공식 SNS 주소를 이곳에 추가하세요.</p>
+      <p style="font-size: 0.78rem; color: rgba(255,255,255,0.52);">
+        © 2026-2027 DGU Baseball Front Demo. BI 원본 형태 변형 금지 가이드를 준수해 공식 파일 연동 슬롯으로 설계되었습니다.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 모달 1: 선수 상세 정보 및 시즌 각오 -->
+  <div id="player-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-player-title">
+    <div class="modal-dialog">
+      <button type="button" id="player-modal-close" class="modal-close" aria-label="창 닫기">×</button>
+      <div id="modal-player-content"></div>
+    </div>
+  </div>
+
+  <!-- 모달 2: 뉴스레터 구독 (데모용) -->
+  <div id="newsletter-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="newsletter-modal-title">
+    <div class="modal-dialog">
+      <button type="button" id="newsletter-modal-close" class="modal-close" aria-label="창 닫기">×</button>
+      <div class="modal-body" style="padding-top: 28px;">
+        <span class="section-eyebrow">Newsletter Demo</span>
+        <h3 id="newsletter-modal-title" style="font-size: 1.3rem; font-weight: 900; color: var(--color-black); margin: 4px 0 8px;">
+          동국대 야구부 뉴스레터 구독
+        </h3>
+        <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+          이달의 경기 일정, 선수단 미니 인터뷰, 협찬 케어 비하인드를 메일함으로 받아보세요.
+          <br /><strong>※ 현재는 연습용 폼으로 실제 저장·발송되지 않습니다.</strong>
+        </p>
+
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" id="newsletter-email" class="newsletter-input"
+                 placeholder="example@email.com" required />
+          <button type="submit" class="btn btn-red" style="width: 100%;">
+            구독 신청 테스트
+          </button>
+          <p id="newsletter-feedback" class="newsletter-feedback"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+
+    /* ★ [수정 포인트 8] 선수단 더미 데이터 (6명) */
+    const PLAYERS = [
+      {
+        id: 1,
+        number: 18,
+        name: '김동국',
+        initials: '김동',
+        position: '투수',
+        grade: '4학년',
+        batsThrows: '우투우타',
+        physical: '185cm / 84kg',
+        school: 'OO고 (예시)',
+        quote: '마운드에 올라갈 때마다 팀이 믿고 맡길 수 있는 투수가 되겠습니다. 2027 시즌, 마지막까지 최선을 다하겠습니다!'
+      },
+      {
+        id: 2,
+        number: 21,
+        name: '이필동',
+        initials: '이필',
+        position: '투수',
+        grade: '2학년',
+        batsThrows: '좌투좌타',
+        physical: '181cm / 79kg',
+        school: '△△고 (예시)',
+        quote: '위기 상황에서 흔들리지 않고 타자와 과감하게 승부하는 모습을 보여드리고 싶습니다.'
+      },
+      {
+        id: 3,
+        number: 2,
+        name: '박충무',
+        initials: '박충',
+        position: '포수',
+        grade: '3학년',
+        batsThrows: '우투우타',
+        physical: '178cm / 82kg',
+        school: '□□고 (예시)',
+        quote: '안방마님으로서 투수들의 장점을 끌어올리고, 더그아웃 분위기를 끝까지 살리겠습니다.'
+      },
+      {
+        id: 4,
+        number: 7,
+        name: '최남산',
+        initials: '최남',
+        position: '내야',
+        grade: '4학년',
+        batsThrows: '우투우타',
+        physical: '177cm / 75kg',
+        school: '◇◇고 (예시)',
+        quote: '수비 하나, 주루 하나에도 간절함을 담아 팀 승리에 보탬이 되겠습니다.'
+      },
+      {
+        id: 5,
+        number: 14,
+        name: '정장충',
+        initials: '정장',
+        position: '내야',
+        grade: '1학년',
+        batsThrows: '우투좌타',
+        physical: '180cm / 76kg',
+        school: '☆☆고 (예시)',
+        quote: '신입생답게 패기 넘치는 플레이로 선배님들과 함께 우승 트로피를 들어 올리고 싶습니다!'
+      },
+      {
+        id: 6,
+        number: 9,
+        name: '한동악',
+        initials: '한동',
+        position: '외야',
+        grade: '3학년',
+        batsThrows: '우투좌타',
+        physical: '183cm / 81kg',
+        school: '◎◎고 (예시)',
+        quote: '넓은 수비 범위와 적극적인 타격으로 팬분들께 시원한 경기를 선물하겠습니다.'
+      }
+    ];
+
+    /* ★ [수정 포인트 9] 최근 경기 결과 더미 데이터 (3개) */
+    const GAMES = [
+      {
+        tournament: '대학야구 리그 (예시)',
+        date: '2027.03.14',
+        stadium: '목동야구장 (예시)',
+        opponent: '상대 A대',
+        dguScore: 6,
+        oppScore: 3,
+        status: 'WIN'
+      },
+      {
+        tournament: '연습경기 (예시)',
+        date: '2027.03.07',
+        stadium: '횡성야구장 (예시)',
+        opponent: '상대 B대',
+        dguScore: 2,
+        oppScore: 4,
+        status: 'LOSS'
+      },
+      {
+        tournament: '동계 평가전 (예시)',
+        date: '2027.02.28',
+        stadium: '남해스포츠파크 (예시)',
+        opponent: '상대 C대',
+        dguScore: 5,
+        oppScore: 5,
+        status: 'DRAW'
+      }
+    ];
+
+    /* ★ [수정 포인트 10] 보도자료 링크 카드 더미 데이터 (3개) */
+    const NEWS = [
+      {
+        category: '경기 리포트',
+        title: '시즌 첫 승 신고! 집중력 있는 타선으로 짜릿한 역전승 (예시)',
+        summary: '경기 후반 연속 안타로 흐름을 뒤집으며 첫 승리를 거둔 경기의 주요 장면을 정리했습니다.',
+        date: '2027.03.15',
+        url: '#',
+        thumbClass: 'news-thumb-1',
+        icon: 'ball'
+      },
+      {
+        category: '선수 인터뷰',
+        title: '“매 이닝 끝까지 포기하지 않겠다” — 주장단 출사표 (예시)',
+        summary: '동계 훈련을 마친 선수단이 전하는 2027 시즌 목표와 팬들에게 전하고 싶은 한마디를 담았습니다.',
+        date: '2027.03.05',
+        url: '#',
+        thumbClass: 'news-thumb-2',
+        icon: 'mic'
+      },
+      {
+        category: '프런트 소식',
+        title: '프런트 3기, 구단형 팀 페이지 & 뉴스레터 데모 오픈 안내',
+        summary: '야구부 소식을 더 쉽고 체계적으로 전하기 위해 새롭게 준비 중인 디지털 팬 허브를 소개합니다.',
+        date: '2027.02.20',
+        url: '#',
+        thumbClass: 'news-thumb-3',
+        icon: 'doc'
+      }
+    ];
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2400);
+    }
+
+    function updateBodyScroll() {
+      const hasOpenModal = document.querySelector('.modal-backdrop.is-open');
+      document.body.style.overflow = hasOpenModal ? 'hidden' : '';
+    }
+
+    function getNewsIconSvg(type) {
+      if (type === 'ball') {
+        return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+          <circle cx="32" cy="32" r="24"/>
+          <path d="M18 14 C26 24, 26 40, 18 50" stroke="#e60012" stroke-linecap="round"/>
+          <path d="M46 14 C38 24, 38 40, 46 50" stroke="#e60012" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (type === 'mic') {
+        return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <rect x="24" y="10" width="16" height="28" rx="8"/>
+          <path d="M16 30 C16 42, 48 42, 48 30"/>
+          <line x1="32" y1="42" x2="32" y2="54"/>
+          <line x1="22" y1="54" x2="42" y2="54"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14" y="10" width="36" height="44" rx="4"/>
+        <line x1="22" y1="22" x2="42" y2="22" stroke="#e60012"/>
+        <line x1="22" y1="32" x2="42" y2="32"/>
+        <line x1="22" y1="42" x2="34" y2="42"/>
+      </svg>`;
+    }
+
+    function renderPlayers(filterPosition = '전체') {
+      const grid = document.getElementById('player-grid');
+      const filtered = filterPosition === '전체'
+        ? PLAYERS
+        : PLAYERS.filter((p) => p.position === filterPosition);
+
+      grid.innerHTML = filtered.map((p) => `
+        <button type="button" class="player-card" data-player-id="${p.id}" aria-label="${escapeHtml(p.name)} 선수 각오 보기">
+          <div class="player-visual">
+            <span class="player-number-bg">#${escapeHtml(p.number)}</span>
+            <div class="player-avatar">${escapeHtml(p.initials)}</div>
+          </div>
+          <div class="player-info">
+            <span class="player-pos-badge">${escapeHtml(p.position)}</span>
+            <div class="player-name"><span class="jersey">No.${escapeHtml(p.number)}</span>${escapeHtml(p.name)}</div>
+            <div class="player-meta">${escapeHtml(p.grade)} · ${escapeHtml(p.batsThrows)}</div>
+            <span class="player-cta">각오 보기 →</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderGames() {
+      const list = document.getElementById('game-list');
+      const badgeMap = {
+        WIN:  { label: 'WIN · 승리', cls: 'result-win' },
+        LOSS: { label: 'LOSS · 패배', cls: 'result-loss' },
+        DRAW: { label: 'DRAW · 무승부', cls: 'result-draw' }
+      };
+
+      list.innerHTML = GAMES.map((g) => {
+        const badge = badgeMap[g.status] || badgeMap.DRAW;
+        return `
+          <article class="game-card">
+            <div class="game-top">
+              <span class="game-tournament">${escapeHtml(g.tournament)}</span>
+              <span class="result-badge ${badge.cls}">${badge.label}</span>
+            </div>
+            <div class="scoreboard">
+              <div class="team-side is-dgu">동국대</div>
+              <div class="score-num">${escapeHtml(g.dguScore)}<span class="divider">:</span>${escapeHtml(g.oppScore)}</div>
+              <div class="team-side">${escapeHtml(g.opponent)}</div>
+            </div>
+            <div class="game-footer">
+              <span>${escapeHtml(g.date)}</span>
+              <span>${escapeHtml(g.stadium)}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderNews() {
+      const grid = document.getElementById('news-grid');
+      grid.innerHTML = NEWS.map((item) => {
+        const isPlaceholder = !item.url || item.url === '#';
+        const linkAttrs = isPlaceholder
+          ? 'data-demo-link="true"'
+          : 'target="_blank" rel="noopener noreferrer"';
+        return `
+          <a href="${escapeHtml(item.url)}" class="news-card" ${linkAttrs}>
+            <div class="news-thumb ${escapeHtml(item.thumbClass)}">
+              ${getNewsIconSvg(item.icon)}
+            </div>
+            <div class="news-body">
+              <span class="news-category">${escapeHtml(item.category)}</span>
+              <h3 class="news-title">${escapeHtml(item.title)}</h3>
+              <p class="news-summary">${escapeHtml(item.summary)}</p>
+              <div class="news-meta">
+                <span>${escapeHtml(item.date)}</span>
+                <span class="news-read-more">원문 보기 →</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    const playerModal = document.getElementById('player-modal');
+    const newsletterModal = document.getElementById('newsletter-modal');
+
+    function openPlayerModal(playerId) {
+      const player = PLAYERS.find((p) => p.id === Number(playerId));
+      if (!player) return;
+
+      document.getElementById('modal-player-content').innerHTML = `
+        <div class="modal-hero">
+          <div class="modal-avatar">${escapeHtml(player.initials)}</div>
+          <div>
+            <span class="player-pos-badge" style="margin-bottom:6px;">${escapeHtml(player.position)} · No.${escapeHtml(player.number)}</span>
+            <h3 id="modal-player-title" class="modal-player-name">${escapeHtml(player.name)}</h3>
+            <p class="modal-player-sub">${escapeHtml(player.grade)} | ${escapeHtml(player.batsThrows)}</p>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">신체 조건 (예시)</div>
+              <div class="detail-value">${escapeHtml(player.physical)}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">출신교 (예시)</div>
+              <div class="detail-value">${escapeHtml(player.school)}</div>
+            </div>
+          </div>
+          <div class="quote-box">
+            <div class="quote-title">2027 시즌 각오 (예시)</div>
+            <p class="quote-text">“${escapeHtml(player.quote)}”</p>
+          </div>
+        </div>
+      `;
+      playerModal.classList.add('is-open');
+      updateBodyScroll();
+    }
+
+    function openNewsletterModal() {
+      document.getElementById('newsletter-feedback').textContent = '';
+      newsletterModal.classList.add('is-open');
+      updateBodyScroll();
+      setTimeout(() => document.getElementById('newsletter-email').focus(), 50);
+    }
+
+    function closeModal(modalEl) {
+      modalEl.classList.remove('is-open');
+      updateBodyScroll();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPlayers('전체');
+      renderGames();
+      renderNews();
+
+      const menuToggle = document.getElementById('menu-toggle');
+      const navMenu = document.getElementById('nav-menu');
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navMenu.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      navMenu.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('click', () => {
+          navMenu.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.getElementById('position-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderPlayers(btn.dataset.position);
+      });
+
+      document.getElementById('player-grid').addEventListener('click', (e) => {
+        const card = e.target.closest('.player-card');
+        if (card) openPlayerModal(card.dataset.playerId);
+      });
+
+      document.getElementById('news-grid').addEventListener('click', (e) => {
+        const demoLink = e.target.closest('[data-demo-link="true"]');
+        if (demoLink) {
+          e.preventDefault();
+          showToast('연습용 링크입니다. NEWS 배열의 url에 실제 블로그 주소를 넣어주세요!');
+        }
+      });
+
+      document.getElementById('open-newsletter-hero').addEventListener('click', openNewsletterModal);
+      document.getElementById('open-newsletter-nav').addEventListener('click', openNewsletterModal);
+
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newsletter-email');
+        const feedback = document.getElementById('newsletter-feedback');
+        feedback.style.color = '#c20000';
+        feedback.textContent = `${input.value} — 구독 테스트 완료! (실제 발송·저장되지 않습니다)`;
+        input.value = '';
+      });
+
+      document.getElementById('player-modal-close').addEventListener('click', () => closeModal(playerModal));
+      document.getElementById('newsletter-modal-close').addEventListener('click', () => closeModal(newsletterModal));
+
+      [playerModal, newsletterModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal(playerModal);
+          closeModal(newsletterModal);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
